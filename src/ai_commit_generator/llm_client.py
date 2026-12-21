@@ -19,6 +19,15 @@ from ai_commit_generator.config import Settings
 _LOGGER = logging.getLogger(__name__)
 _LOGGER.addHandler(logging.NullHandler())
 DEFAULT_MAX_RESPONSE_BYTES = 1_000_000
+# Claude stop reasons that arrive with HTTP 200 but no complete answer. Any text
+# returned alongside them is partial and must not become a commit message.
+_ANTHROPIC_INCOMPLETE_REASONS = {
+    "refusal": "Language model declined the request",
+    "max_tokens": "Language model ran out of output tokens; raise max_tokens",
+    "model_context_window_exceeded": (
+        "Language model context window is full; lower max_diff_chars"
+    ),
+}
 
 
 class LLMError(RuntimeError):
@@ -177,6 +186,11 @@ class AnthropicProvider(BaseLLMProvider):
             response = self._client.messages.create(**kwargs)
         except Exception as exc:
             raise _map_sdk_error(exc) from exc
+        incomplete = _ANTHROPIC_INCOMPLETE_REASONS.get(
+            getattr(response, "stop_reason", None) or ""
+        )
+        if incomplete:
+            raise LLMResponseError(incomplete)
         blocks = getattr(response, "content", None)
         if not isinstance(blocks, list):
             raise LLMResponseError("Language model returned malformed content")

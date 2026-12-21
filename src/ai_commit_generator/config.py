@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     default_style: CommitStyle = CommitStyle.CONVENTIONAL
     model: str = Field(default=DEFAULT_MODEL, min_length=1, max_length=200)
     # None means "use the provider's default sampling". Current reasoning
-    # models (for example gpt-6-luna) and Claude Sonnet 5.5 reject explicit
+    # models (for example gpt-6-luna) and Claude 5.6 models reject explicit
     # non-default temperatures, so it is only sent when a user sets it.
     temperature: float | None = Field(default=None, ge=0, le=2)
     # Output budget, including any hidden reasoning tokens a model spends
