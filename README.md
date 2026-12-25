@@ -10,7 +10,11 @@ workflow to one model vendor. `commitgen` combines bounded Git analysis,
 deterministic Conventional Commit classification, style-aware prompting, strict
 output validation, and an optional `prepare-commit-msg` hook.
 
-![Illustrative terminal preview of commitgen generating a Conventional Commit message](docs/assets/commitgen-cli.svg)
+![Terminal recording of commitgen generating a Conventional Commit message for a staged change](docs/assets/commitgen-cli.svg)
+
+*Real recording, nothing stubbed: a small demo repository, with `commitgen`
+calling `qwen2.5-coder:7b` through a local Ollama server. Wording varies between
+runs and models.*
 
 ## Features
 

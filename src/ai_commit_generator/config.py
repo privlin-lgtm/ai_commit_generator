@@ -202,7 +202,7 @@ class Settings(BaseSettings):
 
 
 class _StrictSafeLoader(yaml.SafeLoader):
-    def compose_node(self, parent: Node | None, index: int) -> Node:
+    def compose_node(self, parent: Node | None, index: Node | int | None) -> Node:
         if self.check_event(yaml.AliasEvent):
             raise ConstructorError(None, None, "YAML aliases are not allowed", None)
         node = super().compose_node(parent, index)
