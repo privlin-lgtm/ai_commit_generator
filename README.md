@@ -1,7 +1,7 @@
 # AI Commit Generator
 
 [![CI](https://github.com/privlin-lgtm/ai_commit_generator/actions/workflows/ci.yml/badge.svg)](https://github.com/privlin-lgtm/ai_commit_generator/actions/workflows/ci.yml)
-![Coverage 90%+](https://img.shields.io/badge/coverage-90%2B-brightgreen)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprivlin-lgtm%2Fai_commit_generator%2Fbadges%2Fcoverage.json)](https://github.com/privlin-lgtm/ai_commit_generator/actions/workflows/ci.yml?query=branch%3Amain)
 ![Python 3.10–3.13](https://img.shields.io/badge/python-3.10--3.13-blue)
 ![MIT License](https://img.shields.io/badge/license-MIT-green)
 
