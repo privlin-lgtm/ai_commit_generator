@@ -17,6 +17,7 @@ or calls later dependencies after an earlier stage fails.
 | Provider | Timeout, connection, authentication, rate limit | Adapter maps SDK errors to typed `LLM*Error` subclasses with non-secret messages |
 | Provider | Other SDK failure | Adapter raises `LLMError` without exposing provider exception text |
 | Provider | No choices, blank content, or non-text content | Adapter raises an actionable `LLMError` |
+| Provider | Claude refuses, hits `max_tokens`, or fills its context window | `LLMResponseError` names the cause; partial text is never used as a commit message |
 | Response | More than 20,000 characters | `CommitResponseLimitError` |
 | Response | Body more than 10,000 characters | `CommitResponseLimitError` |
 | Response | Surrounding whitespace, Markdown fence, invalid type/scope/breaking syntax, overlong or multiline subject, missing blank line, empty body, NUL/control character | `InvalidCommitMessageError`; no normalization or repair |

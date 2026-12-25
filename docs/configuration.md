@@ -64,10 +64,17 @@ remains an operator responsibility. Defaults: OpenAI, Conventional style, `gpt-6
 temperature, 4,096 output tokens, 30-second timeout, and one attempt.
 
 Temperature is sent only when you set it. Reasoning models such as
-`gpt-6-luna`, and Claude Sonnet 5.5, reject non-default sampling values, so
-leave it unset for them. `max_tokens` is the whole output budget: OpenAI and
-Azure receive it as `max_completion_tokens`, which also covers hidden
-reasoning tokens, so keep it well above the length of a commit message.
+`gpt-6-luna`, and the Claude 5.6 models (`claude-sonnet-5-6`,
+`claude-opus-5-6`), reject non-default sampling values, so leave it unset for
+them. `max_tokens` is the whole output budget: OpenAI and Azure receive it as
+`max_completion_tokens`, which also covers hidden reasoning tokens. Claude 5.6
+models always think, and that thinking counts toward `max_tokens` too, so keep
+it well above the length of a commit message.
+
+`commitgen` does not send a Claude effort level, so Claude 5.6 models run at
+their own default, `medium`. Claude Opus 5.6 also requires an Anthropic
+organization with 30-day data retention, unless Anthropic has approved an
+exception.
 
 Environment variables use uppercase field names, including
 `AI_COMMIT_PROVIDER`, `AI_COMMIT_DEFAULT_STYLE`, `AI_COMMIT_TEMPERATURE`,

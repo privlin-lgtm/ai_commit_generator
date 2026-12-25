@@ -116,7 +116,7 @@ commitgen generate --style conventional
 commitgen generate --style detailed
 # Implement JWT validation middleware and protect API endpoints.
 
-commitgen generate --provider anthropic --model claude-sonnet-5-5
+commitgen generate --provider anthropic --model claude-sonnet-5-6
 commitgen generate --provider ollama --model llama3.2
 commitgen styles
 commitgen config
