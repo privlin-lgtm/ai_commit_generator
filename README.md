@@ -10,7 +10,7 @@ workflow to one model vendor. `commitgen` combines bounded Git analysis,
 deterministic Conventional Commit classification, style-aware prompting, strict
 output validation, and an optional `prepare-commit-msg` hook.
 
-![Terminal recording of commitgen generating a Conventional Commit message for a staged change](docs/assets/commitgen-cli.svg)
+![Terminal recording of commitgen generating a Conventional Commit message for a staged change](https://raw.githubusercontent.com/privlin-lgtm/ai_commit_generator/main/docs/assets/commitgen-cli.svg)
 
 *Real recording, nothing stubbed: a small demo repository, with `commitgen`
 calling `qwen2.5-coder:7b` through a local Ollama server. Wording varies between
@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 Dependencies point inward: domain/application code never imports vendor SDKs,
-Typer, or HTTP transports. See the full [technical architecture](docs/architecture.md).
+Typer, or HTTP transports. See the full [technical architecture](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/architecture.md).
 
 ## Installation
 
@@ -102,7 +102,7 @@ input or an explicitly supplied `--config` file.
 Azure uses `AZURE_OPENAI_API_KEY`, `AI_COMMIT_AZURE_ENDPOINT`,
 `AI_COMMIT_AZURE_DEPLOYMENT`, and `AI_COMMIT_AZURE_API_VERSION`. Anthropic
 accepts only `ANTHROPIC_API_KEY`; Ollama
-needs no key. See [configuration](docs/configuration.md).
+needs no key. See [configuration](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/configuration.md).
 
 ## Usage
 
@@ -135,7 +135,7 @@ commitgen install-hook -C /path/to/repository --force
 On Windows, pass a Windows path such as `C:\path\to\repository`. `--force`
 preserves a foreign hook in a non-colliding backup. Set `COMMITGEN_SKIP=1` to
 skip generation for one commit (in bash: `COMMITGEN_SKIP=1 git commit`). See
-[Git hook integration](docs/hooks.md).
+[Git hook integration](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/hooks.md).
 
 ## Engineering highlights
 
@@ -162,7 +162,7 @@ python -m build
 
 Unit tests use small provider/transport fakes. Integration tests create temporary
 Git repositories and exercise real Git without real LLM calls. See
-[testing](docs/testing.md) and [edge cases](docs/edge-cases.md).
+[testing](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/testing.md) and [edge cases](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/edge-cases.md).
 
 ## Security and privacy
 
@@ -177,20 +177,20 @@ types fail closed.
 
 ## Roadmap
 
-- See the prioritized [technical roadmap](docs/roadmap.md).
+- See the prioritized [technical roadmap](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/roadmap.md).
 - [ ] Interactive candidate selection and editing
 - [ ] Privacy-safe local response caching
 - [ ] Versioned third-party provider plugin SDK
 - [ ] Streaming UX where provider APIs support it
-- [x] Tag-triggered PyPI release workflow with trusted publishing ([releasing](docs/releasing.md))
+- [x] Tag-triggered PyPI release workflow with trusted publishing ([releasing](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/releasing.md))
 - [ ] Signed artifacts and SBOM
 
 ## Contributing
 
 Install `.[dev]`, run the quality commands above, and keep provider tests offline.
 Architecture decisions and extension guidance live in
-[docs/architecture.md](docs/architecture.md).
+[docs/architecture.md](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/docs/architecture.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/privlin-lgtm/ai_commit_generator/blob/main/LICENSE)

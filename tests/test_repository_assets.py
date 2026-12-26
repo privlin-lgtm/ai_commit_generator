@@ -28,12 +28,17 @@ def test_ci_has_required_jobs_and_quality_commands() -> None:
         assert command in rendered
 
 
-def test_readme_internal_links_and_svg_are_valid() -> None:
+def test_readme_links_work_on_pypi_and_svg_is_valid() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    links = re.findall(r"\]\((docs/[^)#]+)\)", readme)
+    targets = re.findall(r"\]\(([^)]+)\)", readme)
+    # PyPI shows this file without the repository, so relative links break there.
+    assert [t for t in targets if not t.startswith(("https://", "#"))] == []
 
-    assert links
-    assert all((ROOT / link).is_file() for link in links)
+    files = re.findall(
+        r"privlin-lgtm/ai_commit_generator(?:/blob)?/main/([^)#]+)", readme
+    )
+    assert "docs/assets/commitgen-cli.svg" in files
+    assert all((ROOT / file).is_file() for file in files)
     asset = ROOT / "docs" / "assets" / "commitgen-cli.svg"
     root = ET.parse(asset).getroot()
     assert root.tag.endswith("svg")
