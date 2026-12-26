@@ -28,7 +28,7 @@ def test_ci_has_required_jobs_and_quality_commands() -> None:
         assert command in rendered
 
 
-def test_readme_links_work_on_pypi_and_svg_is_valid() -> None:
+def test_readme_internal_links_and_svg_are_valid() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     targets = re.findall(r"\]\(([^)]+)\)", readme)
     # PyPI shows this file without the repository, so relative links break there.
