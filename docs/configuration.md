@@ -64,9 +64,9 @@ remains an operator responsibility. Defaults: OpenAI, Conventional style, `gpt-6
 temperature, 4,096 output tokens, 30-second timeout, and one attempt.
 
 Temperature is sent only when you set it. Reasoning models such as
-`gpt-6-luna`, and the Claude 5.6 models (`claude-sonnet-5-6`,
-`claude-opus-5-6`), reject non-default sampling values, so leave it unset for
-them. `max_tokens` is the whole output budget: OpenAI and Azure receive it as
+`gpt-6-luna`, and the Claude 5.5 and 5.6 models, such as `claude-sonnet-5-6`
+and `claude-opus-5-6`, reject non-default sampling values, so leave it unset
+for them. `max_tokens` is the whole output budget: OpenAI and Azure receive it as
 `max_completion_tokens`, which also covers hidden reasoning tokens. Claude 5.6
 models always think, and that thinking counts toward `max_tokens` too, so keep
 it well above the length of a commit message.
