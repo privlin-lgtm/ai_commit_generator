@@ -187,7 +187,7 @@ class AnthropicProvider(BaseLLMProvider):
         except Exception as exc:
             raise _map_sdk_error(exc) from exc
         incomplete = _ANTHROPIC_INCOMPLETE_REASONS.get(
-            getattr(response, "stop_reason", None)
+            getattr(response, "stop_reason", None) or ""
         )
         if incomplete:
             raise LLMResponseError(incomplete)
