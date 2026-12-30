@@ -159,6 +159,57 @@ def test_anthropic_sends_temperature_only_when_configured() -> None:
     assert "system" not in create.kwargs
 
 
+def _anthropic_provider(response: object) -> AnthropicProvider:
+    return AnthropicProvider(
+        Settings(
+            anthropic_api_key="secret",
+            provider="anthropic",
+            model="claude-sonnet-5-6",
+        ),
+        SimpleNamespace(messages=FakeCreate(response)),
+    )
+
+
+def test_anthropic_skips_leading_thinking_block() -> None:
+    provider = _anthropic_provider(
+        SimpleNamespace(
+            stop_reason="end_turn",
+            content=[
+                SimpleNamespace(type="thinking", thinking="", signature="sig"),
+                SimpleNamespace(type="text", text="fix: handle empty input"),
+            ],
+        )
+    )
+
+    assert provider.complete("system", "user") == "fix: handle empty input"
+
+
+@pytest.mark.parametrize(
+    ("stop_reason", "message"),
+    [
+        ("refusal", "declined"),
+        ("max_tokens", "max_tokens"),
+        ("model_context_window_exceeded", "max_diff_chars"),
+    ],
+)
+@pytest.mark.parametrize(
+    "content",
+    [[], [SimpleNamespace(type="text", text="fix: handle emp")]],
+    ids=["no-text", "partial-text"],
+)
+def test_anthropic_rejects_incomplete_responses(
+    stop_reason: str,
+    message: str,
+    content: list[object],
+) -> None:
+    provider = _anthropic_provider(
+        SimpleNamespace(stop_reason=stop_reason, content=content)
+    )
+
+    with pytest.raises(LLMResponseError, match=message):
+        provider.complete("system", "user")
+
+
 class FakeTransport:
     def __init__(self, response: object) -> None:
         self.response = response
