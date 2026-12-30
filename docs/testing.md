@@ -36,6 +36,10 @@ wheel/sdist build and installation smoke checks, and a separate Bandit/pip-audit
 security job. Provider tests use injected fakes rather than network mocking of
 internal domain behavior.
 
+On pushes to `main`, once every test job passes, the `coverage_badge` job writes
+the Linux Python 3.13 coverage total to `coverage.json` on the `badges` branch,
+which the README badge reads. It is the only CI job with write access.
+
 ## Golden commit corpus
 
 `examples/commit_examples.json` is a **contract regression corpus**, not an LLM
