@@ -88,7 +88,8 @@ jobs:
 
   coverage_badge:
     # The only job with write access. It runs on main alone and never installs
-    # or executes project code; it just commits one number to `badges`.
+    # or executes project code; it just commits one number to `badges`. The badge
+    # is always green because `needs: test` already stops totals below 90%.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
@@ -106,7 +107,6 @@ jobs:
         run: |
           total="$(cat coverage-total.txt)"
           [[ "$total" =~ ^[0-9]{1,3}$ ]] || { echo "Unexpected total: $total"; exit 1; }
-          if (( total >= 90 )); then color=brightgreen; else color=red; fi
 
           gh auth setup-git
           git init --quiet --initial-branch=badges badges
@@ -117,8 +117,8 @@ jobs:
             git reset --quiet --hard FETCH_HEAD
           fi
 
-          printf '{"schemaVersion":1,"label":"coverage","message":"%s%%","color":"%s"}\n' \
-            "$total" "$color" > coverage.json
+          printf '{"schemaVersion":1,"label":"coverage","message":"%s%%","color":"brightgreen"}\n' \
+            "$total" > coverage.json
           git add coverage.json
           if git diff --cached --quiet; then
             echo "Badge already shows $total%"

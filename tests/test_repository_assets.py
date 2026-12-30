@@ -2,16 +2,20 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 
 import yaml
 
 ROOT = Path(__file__).parents[1]
 
 
+def _load_workflow(name: str) -> dict[str, Any]:
+    path = ROOT / ".github" / "workflows" / name
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
 def test_ci_has_required_jobs_and_quality_commands() -> None:
-    workflow = yaml.safe_load(
-        (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
+    workflow = _load_workflow("ci.yml")
     jobs = workflow["jobs"]
 
     assert set(jobs) == {"lint", "test", "build", "security_scan", "coverage_badge"}
@@ -29,9 +33,7 @@ def test_ci_has_required_jobs_and_quality_commands() -> None:
 
 
 def test_only_the_main_branch_badge_job_can_write() -> None:
-    workflow = yaml.safe_load(
-        (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
+    workflow = _load_workflow("ci.yml")
     jobs = workflow["jobs"]
     badge = jobs.pop("coverage_badge")
 
@@ -63,9 +65,7 @@ def test_architecture_mermaid_fences_are_balanced() -> None:
 
 
 def test_release_workflow_uses_trusted_publishing() -> None:
-    workflow = yaml.safe_load(
-        (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
-    )
+    workflow = _load_workflow("release.yml")
     job = workflow["jobs"]["publish"]
     rendered = json.dumps(job)
 
